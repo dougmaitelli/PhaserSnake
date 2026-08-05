@@ -27,7 +27,7 @@ module.exports = {
   },
   output: {
     clean: true,
-    publicPath: "/",
+    publicPath: "./",
     path: path.resolve(__dirname, "dist"),
     filename: "[name].js",
   },

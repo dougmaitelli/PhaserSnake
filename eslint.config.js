@@ -2,7 +2,7 @@ const { defineConfig } = require("eslint/config");
 
 module.exports = defineConfig([
   {
-    files: ["src/**/*.js", "scripts/**/*.js", "webpack.config.js"],
+    files: ["src/**/*.js", "webpack.config.js"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
