@@ -4,7 +4,7 @@ import GameOptions from "./GameOptions";
 import SnakeScene from "./SnakeScene";
 
 let config = {
-  type: Phaser.WEBGL,
+  type: Phaser.AUTO,
   parent: "content",
   width: GameOptions.tileSize * GameOptions.tileBlocks,
   height: GameOptions.tileSize * GameOptions.tileBlocks,
