@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import Tone from "tone";
+import * as Tone from "tone";
 import GameOptions from "./GameOptions";
 import GoalBlock from "./GoalBlock";
 import Snake from "./Snake";
@@ -19,7 +19,7 @@ class SnakeScene extends Phaser.Scene {
   create() {
     this.lastTime = 0;
 
-    this.synth = new Tone.Synth().toMaster();
+    this.synth = new Tone.Synth().toDestination();
 
     this.snake = new Snake({
       scene: this,
@@ -135,12 +135,12 @@ class SnakeScene extends Phaser.Scene {
     this.synth.triggerAttackRelease(
       "B2",
       "8n",
-      Tone.now() + this.synth.toSeconds("8n")
+      Tone.now() + Tone.Time("8n").toSeconds()
     );
     this.synth.triggerAttackRelease(
       "B1",
       "8n",
-      Tone.now() + this.synth.toSeconds("16n")
+      Tone.now() + Tone.Time("16n").toSeconds()
     );
   }
 }

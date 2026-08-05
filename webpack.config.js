@@ -1,7 +1,6 @@
 var path = require("path");
 var webpack = require("webpack");
 
-const { CleanWebpackPlugin } = require("clean-webpack-plugin");
 const CopyPlugin = require("copy-webpack-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 
@@ -27,15 +26,15 @@ module.exports = {
     ],
   },
   output: {
+    clean: true,
     publicPath: "/",
     path: path.resolve(__dirname, "dist"),
     filename: "[name].js",
   },
   devServer: {
-    inline: true,
+    static: false,
   },
   plugins: [
-    new CleanWebpackPlugin(),
     new webpack.DefinePlugin({
       WEBGL_RENDERER: true, // I did this to make webpack work, but I'm not really sure it should always be true
       CANVAS_RENDERER: true, // I did this to make webpack work, but I'm not really sure it should always be true
